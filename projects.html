@@ -1,117 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090b0e" />
-  <meta name="description" content="RageHeadquarters — a home for experiments, software, hardware and RAGEBLOCKS." />
-  <title>RageHeadquarters™ — Command Center</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-    :root{--bg:#090b0e;--panel:#101419;--panel2:#141a20;--line:#26313a;--text:#edf2f5;--muted:#91a0aa;--orange:#ff7138;--cyan:#69d7d0;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#392015 0,transparent 34%),var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    .topline{height:3px;background:linear-gradient(90deg,var(--orange),#ffb15a,transparent)}
-    header{position:sticky;top:0;z-index:20;background:#090b0ee8;backdrop-filter:blur(14px);border-bottom:1px solid #202930}
-    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-weight:700;letter-spacing:-1.5px;font-size:1.25rem}.brand span{color:var(--orange)}
-    .navlinks{display:flex;gap:25px;color:var(--muted);font:12px var(--mono);text-transform:uppercase;letter-spacing:1px}.navlinks a:hover{color:var(--orange)}
-    .status{font:11px var(--mono);color:var(--cyan);border:1px solid #28524e;padding:8px 11px;border-radius:4px;white-space:nowrap}
-    .dot{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--cyan)}
-    .hero{padding:100px 0 82px;display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center}
-    .eyebrow{font:12px var(--mono);color:var(--orange);letter-spacing:2px;text-transform:uppercase}
-    h1{font-size:clamp(3.2rem,8vw,6.8rem);line-height:.91;letter-spacing:-.075em;margin:22px 0 24px}
-    h1 span{color:var(--orange)}.lead{max-width:580px;color:#aab6be;font-size:1.1rem}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 17px;border:1px solid var(--line);border-radius:5px;font:12px var(--mono);text-transform:uppercase;letter-spacing:1px;transition:.2s}
-    .btn.primary{background:var(--orange);color:#160d09;border-color:var(--orange);font-weight:500}.btn:hover{transform:translateY(-2px);border-color:var(--orange)}
-    .terminal{background:#0c1014;border:1px solid #2a343d;border-radius:8px;box-shadow:0 25px 80px #0008;overflow:hidden;transform:rotate(1deg)}
-    .termbar{height:39px;background:#151b21;border-bottom:1px solid #2a343d;display:flex;align-items:center;padding:0 13px;gap:7px}
-    .orb{width:8px;height:8px;border-radius:50%;background:#ff715b}.orb:nth-child(2){background:#e9bd58}.orb:nth-child(3){background:#69c78a}
-    .termname{margin-left:auto;color:#72818b;font:10px var(--mono)}
-    .termcontent{padding:22px;font:12px/2 var(--mono);color:#b7c4ca;min-height:220px}.prompt{color:var(--cyan)}.accent{color:var(--orange)}.cursor{display:inline-block;width:7px;height:14px;background:var(--orange);vertical-align:middle;animation:blink 1s steps(2) infinite}
-    @keyframes blink{50%{opacity:0}}
-    section{padding:62px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.sectionhead h2{font-size:2rem;letter-spacing:-1.5px;margin:7px 0 0}.sectionhead p{color:var(--muted);font:11px var(--mono)}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    .card{background:linear-gradient(145deg,#141a20,#0e1216);border:1px solid var(--line);border-radius:7px;padding:23px;min-height:190px;transition:.22s;position:relative;overflow:hidden}
-    .card:hover{transform:translateY(-4px);border-color:#8a4a31}.card:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #ff71381c;border-radius:50%;right:-50px;bottom:-60px}
-    .cardtop{display:flex;justify-content:space-between;align-items:center}.icon{font:20px var(--mono);color:var(--orange)}.tag{font:10px var(--mono);color:var(--cyan);border:1px solid #28524e;padding:4px 7px;border-radius:3px}
-    .card h3{font-size:1.35rem;margin:17px 0 5px}.card p{color:var(--muted);font-size:.94rem;max-width:420px;margin:0}.card .more{display:inline-block;margin-top:17px;color:var(--orange);font:11px var(--mono);text-transform:uppercase;letter-spacing:1px}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.aboutbox{border-left:2px solid var(--orange);padding:5px 0 5px 22px;color:#b2bec5}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:5px}.stat strong{display:block;font-size:1.35rem;color:var(--orange)}.stat small{font:10px var(--mono);color:var(--muted);text-transform:uppercase}
-    .notice{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#17140f;border:1px solid #493321;border-radius:6px;padding:19px 22px;color:#c8b7a6;font:12px var(--mono)}
-    footer{margin-top:50px;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font:11px var(--mono);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    .menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:4px}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:75px 0 45px;gap:35px}.terminal{transform:none}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;background:#0c1014;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.status{font-size:9px}.grid,.about{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}}
-    @media(max-width:420px){.wrap{width:min(100% - 28px,1120px)}h1{font-size:3.3rem}.status{display:none}.stats{grid-template-columns:1fr 1fr}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0e">
+<title>Projects — RageHeadquarters™</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#090b0e;--panel:#11171c;--line:#29343d;--text:#edf2f5;--muted:#91a0aa;--orange:#ff7138;--cyan:#69d7d0;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0,#392015 0,transparent 30%),var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}
+.wrap{width:min(1060px,calc(100% - 36px));margin:auto}a{color:inherit;text-decoration:none}
+header{border-bottom:1px solid #202930;background:#090b0eea;position:sticky;top:0;backdrop-filter:blur(12px);z-index:5}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:1.25rem;font-weight:700;letter-spacing:-1px}.brand span{color:var(--orange)}
+.navlinks{display:flex;gap:24px;font:11px var(--mono);text-transform:uppercase;color:var(--muted)}.navlinks a:hover{color:var(--orange)}
+.status{font:10px var(--mono);color:var(--cyan);border:1px solid #28524e;padding:7px 10px;border-radius:4px}
+main{padding:75px 0 55px}.eyebrow{font:11px var(--mono);letter-spacing:2px;color:var(--orange);text-transform:uppercase}
+h1{font-size:clamp(2.8rem,7vw,5.4rem);letter-spacing:-.07em;line-height:.95;margin:17px 0}.intro{max-width:650px;color:#aab6be;font-size:1.05rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 20px}.filter{background:#11171c;border:1px solid var(--line);color:var(--muted);font:11px var(--mono);padding:9px 13px;border-radius:4px;cursor:pointer}.filter.active,.filter:hover{border-color:var(--orange);color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.project{background:linear-gradient(145deg,#151c22,#0e1216);border:1px solid var(--line);border-radius:7px;padding:23px;min-height:205px;transition:.2s}.project:hover{transform:translateY(-3px);border-color:#8a4a31}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.code{font:12px var(--mono);color:var(--orange)}.statuspill{font:9px var(--mono);text-transform:uppercase;letter-spacing:.8px;padding:4px 7px;border:1px solid #28524e;color:var(--cyan);border-radius:3px}.statuspill.planned{border-color:#59452b;color:#e9bd58}
+h2{font-size:1.45rem;margin:18px 0 5px;letter-spacing:-.7px}.desc{color:var(--muted);font-size:.94rem;margin:0;min-height:48px}.meta{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}.category{font:10px var(--mono);color:#82919a;text-transform:uppercase;letter-spacing:1px}.project a.link{font:10px var(--mono);color:var(--orange);text-transform:uppercase;letter-spacing:1px}
+.empty{display:none;color:var(--muted);font:12px var(--mono);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:6px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font:10px var(--mono);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.status{display:none}.navlinks{gap:13px;font-size:9px}main{padding-top:55px}}
+</style>
 </head>
 <body>
-  <div class="topline"></div>
-  <header>
-    <nav class="wrap">
-      <a class="brand" href="#home">RAGE<span>HQ</span>™</a>
-      <div class="navlinks" id="navlinks"><a href="projects.html">Projects</a><a href="#departments">Departments</a><a href="#about">About</a></div>
-      <div style="display:flex;align-items:center;gap:12px"><div class="status"><i class="dot"></i>ALL SYSTEMS NOMINAL</div><button class="menu" id="menu" aria-label="Toggle navigation">☰</button></div>
-    </nav>
-  </header>
-  <main class="wrap" id="home">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Independent tech headquarters / Est. 2026</div>
-        <h1>BUILD.<br><span>BREAK.</span><br>REBUILD.</h1>
-        <p class="lead">A home for experiments, software, hardware and ideas that probably started with “what if?”. Welcome to RageHeadquarters.</p>
-        <div class="actions"><a class="btn primary" href="projects.html">Explore projects <span>↗</span></a><a class="btn" href="#about">Meet the operator</a></div>
-      </div>
-      <div class="terminal" aria-label="Decorative terminal window">
-        <div class="termbar"><i class="orb"></i><i class="orb"></i><i class="orb"></i><span class="termname">rage@headquarters: ~</span></div>
-        <div class="termcontent">
-          <div><span class="prompt">rage@hq</span>:~$ ./boot.sh</div>
-          <div class="accent">[ OK ] Initialising headquarters</div>
-          <div>[ OK ] Loading projects</div>
-          <div>[ OK ] Checking coffee levels</div>
-          <div>[WARN] Coffee not detected</div>
-          <div>Welcome back, operator.</div>
-          <div><span class="prompt">rage@hq</span>:~$ <span class="cursor"></span></div>
-        </div>
-      </div>
-    </section>
-    <section id="projects">
-      <div class="sectionhead"><div><div class="eyebrow">01 / Featured work</div><h2>Projects in the lab.</h2></div><p>SELECTED EXPERIMENTS // 2026</p></div>
-      <div class="grid">
-        <article class="card"><div class="cardtop"><span class="icon">▦</span><span class="tag">MINECRAFT</span></div><h3>RAGEBLOCKS</h3><p>Minecraft modding, addons and ideas. Building blocks, systems and new ways to play.</p><a class="more" href="https://modrinth.com/user/payvijit13" target="_blank" rel="noreferrer">Visit Modrinth ↗</a></article>
-        <article class="card"><div class="cardtop"><span class="icon">⌘</span><span class="tag">SOFTWARE</span></div><h3>RAGEHACK</h3><p>Code, experiments and open-source projects from the workshop.</p><a class="more" href="https://github.com/payvijit13" target="_blank" rel="noreferrer">Visit GitHub ↗</a></article>
-        <article class="card"><div class="cardtop"><span class="icon">▣</span><span class="tag">ANDROID / LINUX</span></div><h3>RAGE TERMINAL</h3><p>A customised terminal experience. Android meets command-line tinkering.</p><span class="more">In development</span></article>
-        <article class="card"><div class="cardtop"><span class="icon">⌁</span><span class="tag">HARDWARE</span></div><h3>RageBOT & ESP32</h3><p>Robotics, microcontrollers, sensors and the occasional wiring mystery.</p><span class="more">Workshop notes soon</span></article>
-      </div>
-    </section>
-    <section id="departments">
-      <div class="sectionhead"><div><div class="eyebrow">02 / Operations</div><h2>Departments.</h2></div><p>FOUR BRANCHES // ONE HQ</p></div>
-      <div class="grid">
-        <article class="card"><div class="cardtop"><span class="icon">01</span><span class="tag">CODE</span></div><h3>Development</h3><p>Applications, tools, repositories and software experiments.</p></article>
-        <article class="card"><div class="cardtop"><span class="icon">02</span><span class="tag">CREATE</span></div><h3>Game Lab</h3><p>Minecraft, modding and game-related tinkering.</p></article>
-        <article class="card"><div class="cardtop"><span class="icon">03</span><span class="tag">BUILD</span></div><h3>Hardware Lab</h3><p>ESP32, robotics, electronics and physical prototypes.</p></article>
-        <article class="card"><div class="cardtop"><span class="icon">04</span><span class="tag">EXPLORE</span></div><h3>Experiments</h3><p>Odd ideas, prototypes and things made just to see if they work.</p></article>
-      </div>
-    </section>
-    <section id="about">
-      <div class="sectionhead"><div><div class="eyebrow">03 / About the HQ</div><h2>Small team. Big curiosity.</h2></div></div>
-      <div class="about">
-        <div class="aboutbox">RageHeadquarters is an independent project hub for learning by building. Some projects work. Some break. Both outcomes are useful. The goal is to keep experimenting, documenting and improving.</div>
-        <div class="stats"><div class="stat"><strong>∞</strong><small>Ideas pending</small></div><div class="stat"><strong>24/7</strong><small>Website uptime goal</small></div><div class="stat"><strong>0</strong><small> boring experiments</small></div></div>
-      </div>
-    </section>
-    <div class="notice"><span>⚠ NOTICE: HEADQUARTERS MAY CONTAIN UNFINISHED EXPERIMENTS.</span><span>PROCEED ANYWAY ↗</span></div>
-    <footer><span>© <span id="year"></span> RageHeadquarters™</span><span>BUILT WITH HTML / CSS / JS</span><span>STATUS: MOSTLY OPERATIONAL</span></footer>
-  </main>
-  <script>
-    const menuButton = document.querySelector('#menu');
-    const navLinks = document.querySelector('#navlinks');
-    menuButton.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
-    document.querySelector('#year').textContent = new Date().getFullYear();
-    // Tiny live status: the HQ is static-hosted, so no server process is required here.
-    console.info('RageHeadquarters: frontend initialised.');
-  </script>
+<header><nav class="wrap"><a class="brand" href="index.html">RAGE<span>HQ</span>™</a><div class="navlinks"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="index.html#about">About</a></div><div class="status">● DIRECTORY ONLINE</div></nav></header>
+<main class="wrap">
+  <div class="eyebrow">RAGEHQ / DATABASE 001</div>
+  <h1>PROJECT<br><span style="color:var(--orange)">DIRECTORY.</span></h1>
+  <p class="intro">A catalogue of projects, experiments and ongoing builds from across the headquarters. Some are ready to explore; others are still being assembled in the lab.</p>
+  <div class="toolbar" aria-label="Filter projects">
+    <button class="filter active" data-filter="all">ALL PROJECTS</button>
+    <button class="filter" data-filter="software">SOFTWARE</button>
+    <button class="filter" data-filter="games">GAMES</button>
+    <button class="filter" data-filter="hardware">HARDWARE</button>
+    <button class="filter" data-filter="experiments">EXPERIMENTS</button>
+  </div>
+  <div class="grid" id="projectGrid">
+    <article class="project" data-category="games"><div class="top"><span class="code">RB / 001</span><span class="statuspill">Active</span></div><h2>RAGEBLOCKS</h2><p class="desc">Minecraft modding, addons and gameplay experiments. A home for block-based ideas and technical builds.</p><div class="meta"><span class="category">Games · Modding</span><a class="link" href="https://modrinth.com/user/payvijit13" target="_blank" rel="noreferrer">Modrinth ↗</a></div></article>
+    <article class="project" data-category="software"><div class="top"><span class="code">RO / 002</span><span class="statuspill planned">In development</span></div><h2>RAGEOS</h2><p class="desc">An operating-system project and exploration of system software, interfaces and low-level ideas.</p><div class="meta"><span class="category">Software · Systems</span><a class="link" href="https://github.com/payvijit13/RageOS" target="_blank" rel="noreferrer">Repository ↗</a></div></article>
+    <article class="project" data-category="software"><div class="top"><span class="code">RT / 003</span><span class="statuspill planned">In development</span></div><h2>RAGE TERMINAL</h2><p class="desc">A customised Android terminal experience, exploring native UI improvements while keeping the real Termux backend.</p><div class="meta"><span class="category">Android · Linux</span><span class="link">Details soon</span></div></article>
+    <article class="project" data-category="software"><div class="top"><span class="code">RH / 004</span><span class="statuspill">Active</span></div><h2>RAGEHACK</h2><p class="desc">A collection of code, open-source work, prototypes and development experiments.</p><div class="meta"><span class="category">Software · Open source</span><a class="link" href="https://github.com/payvijit13" target="_blank" rel="noreferrer">GitHub ↗</a></div></article>
+    <article class="project" data-category="hardware"><div class="top"><span class="code">RBOT / 005</span><span class="statuspill">Active</span></div><h2>RageBOT</h2><p class="desc">Robotics and microcontroller projects using ESP32 boards, sensors, motor drivers and custom control software.</p><div class="meta"><span class="category">Hardware · Robotics</span><span class="link">Workshop</span></div></article>
+    <article class="project" data-category="experiments"><div class="top"><span class="code">LAB / 006</span><span class="statuspill planned">Ongoing</span></div><h2>Experimental Lab</h2><p class="desc">Unsorted ideas, prototypes and technical rabbit holes that may eventually become full projects.</p><div class="meta"><span class="category">Experiments · R&amp;D</span><span class="link">More soon</span></div></article>
+  </div>
+  <div class="empty" id="empty">NO PROJECTS FOUND IN THIS CATEGORY.</div>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> RageHeadquarters™</span><span>INTERNAL PROJECT INDEX // PUBLIC VIEW</span><span>STATUS: MOSTLY OPERATIONAL</span></footer>
+<script>
+const buttons=[...document.querySelectorAll('.filter')];
+const cards=[...document.querySelectorAll('.project')];
+const empty=document.querySelector('#empty');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+  buttons.forEach(item=>item.classList.toggle('active',item===button));
+  const filter=button.dataset.filter;
+  let visible=0;
+  cards.forEach(card=>{const show=filter==='all'||card.dataset.category===filter;card.style.display=show?'block':'none';if(show)visible++});
+  empty.style.display=visible?'none':'block';
+}));
+document.querySelector('#year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
+
